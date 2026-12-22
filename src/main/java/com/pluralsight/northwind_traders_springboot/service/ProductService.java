@@ -22,7 +22,7 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    // Returns the product by id (if null then you handle the logic)
+    // Returns the product by id (if empty then you handle the logic)
     public Optional<Product> getProductById(Long id) {
         return productRepository.findById(id);
     }
