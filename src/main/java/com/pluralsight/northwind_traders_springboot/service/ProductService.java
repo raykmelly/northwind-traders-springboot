@@ -27,6 +27,20 @@ public class ProductService {
         return productRepository.findById(id);
     }
 
+    // Updates existing product
+    public Optional<Product> updateProduct(Long id, Product product) {
+        // 1. No such row? Return an empty box
+        if (!productRepository.existsById(id)) {
+            return Optional.empty();
+        }
+
+        // 2. Stamp the ID from the URL onto the new data
+        product.setProductId(id);
+
+        // 3. Save (updates, because that ID exists), then box the result
+        return Optional.of(productRepository.save(product));
+    }
+
     // Create a new product
     public Product createProduct(Product product) {
         return productRepository.save(product);
