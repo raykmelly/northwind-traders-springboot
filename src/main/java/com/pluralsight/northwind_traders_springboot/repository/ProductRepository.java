@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 // Says this interface is a repository for SQL. It handles all the Java -> SQL code.
 // Allows you to save, find, update or delete data from the database
@@ -15,4 +16,7 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
 
     // Searches product's with text found inside the name
     List<Product> findByProductNameContainingIgnoreCase(String name);
+
+    // Searches for product by categoryId
+    Optional<Product> findByCategoryId(Long id);
 }
