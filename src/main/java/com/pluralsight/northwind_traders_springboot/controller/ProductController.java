@@ -20,13 +20,13 @@ public class ProductController {
 
     // Get all products
     @GetMapping
-    public List<Product> getAllSessions() {
+    public List<Product> getAllProducts() {
         return productService.getAllProducts();
     }
 
     // Get product with specific ID
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getSessionById(@PathVariable Long id) {
+    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
         return productService.getProductById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -34,17 +34,20 @@ public class ProductController {
 
     // Create a new product
     @PostMapping
-    public Product createSession(@RequestBody Product product) {
+    public Product createProduct(@RequestBody Product product) {
         return productService.createProduct(product);
     }
 
     // Delete a product
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteSession(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
     }
 
     // Update a product
-
+//    @PutMapping("/{id}")
+//    public ResponseEntity<Void> updateProduct() {
+//
+//    }
 }
