@@ -46,8 +46,10 @@ public class ProductController {
     }
 
     // Update a product
-//    @PutMapping("/{id}")
-//    public ResponseEntity<Void> updateProduct() {
-//
-//    }
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
+        return productService.updateProduct(id, product) // Gives back an Optional
+                .map(ResponseEntity::ok) // Found: 200
+                .orElse(ResponseEntity.notFound().build()); // Empty: 404
+    }
 }
