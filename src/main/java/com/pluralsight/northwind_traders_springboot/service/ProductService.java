@@ -24,7 +24,7 @@ public class ProductService {
 
     // Returns the product by id (if null then you handle the logic)
     public Optional<Product> getProductById(Long id) {
-        return productRepository.findByCategoryId(id);
+        return productRepository.findById(id);
     }
 
     // Create a new product

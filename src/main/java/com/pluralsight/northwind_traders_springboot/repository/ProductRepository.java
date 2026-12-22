@@ -16,7 +16,4 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
 
     // Searches product's with text found inside the name
     List<Product> findByProductNameContainingIgnoreCase(String name);
-
-    // Searches for product by categoryId
-    Optional<Product> findByCategoryId(Long id);
 }
